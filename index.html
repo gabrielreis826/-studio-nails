@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Celsa Nails</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        body{
+            background:#fff5f8;
+            color:#333;
+        }
+        header{
+            background:linear-gradient(90deg,#ff4f81,#ff85a2);
+            color:white;
+            padding:25px;
+            text-align:center;
+        }
+        header h1{
+            font-size:42px;
+        }
+        header p{
+            margin-top:10px;
+            font-size:18px;
+        }
+        nav{
+            background:#ff4f81;
+            padding:15px;
+            text-align:center;
+        }
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+        .banner{
+            height:400px;
+            background:url('https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop') center/cover;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            color:white;
+        }
+        .banner h2{
+            font-size:50px;
+            background:rgba(0,0,0,0.5);
+            padding:20px;
+            border-radius:10px;
+        }
+        .whatsapp{
+            text-align:center;
+            padding:40px 20px;
+            background:#ffe3eb;
+        }
+        .whatsapp h2{
+            color:#ff4f81;
+            font-size:35px;
+            margin-bottom:20px;
+        }
+        .whatsapp a{
+            background:#25D366;
+            color:white;
+            padding:15px 30px;
+            border-radius:10px;
+            text-decoration:none;
+            font-size:20px;
+            font-weight:bold;
+            display:inline-block;
+            transition:0.3s;
+        }
+        .whatsapp a:hover{
+            transform:scale(1.05);
+        }
+        section{
+            padding:60px 10%;
+        }
+        .titulo{
+            text-align:center;
+            margin-bottom:40px;
+            font-size:35px;
+            color:#ff4f81;
+        }
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+        .card{
+            background:white;
+            border-radius:15px;
+            padding:25px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            text-align:center;
+            transition:0.3s;
+        }
+        .card:hover{
+            transform:translateY(-5px);
+        }
+        .card h3{
+            color:#ff4f81;
+            margin-bottom:15px;
+        }
+        .preco{
+            font-size:28px;
+            font-weight:bold;
+            margin-top:15px;
+        }
+        .formulario{
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+        input, select{
+            padding:15px;
+            border:2px solid #ffd1dd;
+            border-radius:10px;
+            font-size:16px;
+        }
+        button{
+            background:#ff4f81;
+            color:white;
+            border:none;
+            padding:15px;
+            border-radius:10px;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+        button:hover{
+            background:#e63c6f;
+        }
+        footer{
+            background:#ff4f81;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+        @media(max-width:768px){
+            .banner h2{ font-size:32px; }
+            header h1{ font-size:32px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Studio Celsa Nails</h1>
+    <p>Unhas perfeitas com muito estilo e cuidado</p>
+</header>
+
+<nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#agendamento">Agendamento</a>
+</nav>
+
+<div class="banner">
+    <h2>Seu momento de beleza começa aqui 💅</h2>
+</div>
+
+<section class="whatsapp">
+    <h2>Entre em contato comigo no WhatsApp e agende seu horário 💅</h2>
+    <a href="https://wa.me/5589981398029" target="_blank">Chamar no WhatsApp</a>
+</section>
+
+<section id="servicos">
+    <h2 class="titulo">Nossos Serviços</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Mão e Pé</h3>
+            <p>Cuidado completo para suas unhas.</p>
+            <div class="preco">R$ 35</div>
+        </div>
+        <div class="card">
+            <h3>Mão</h3>
+            <p>Brilho intenso e longa duração.</p>
+            <div class="preco">R$ 15</div>
+        </div>
+        <div class="card">
+            <h3>Pedicure</h3>
+            <p>Pés lindos e bem cuidados.</p>
+            <div class="preco">R$ 20</div>
+        </div>
+    </div>
+</section>
+
+<section id="agendamento">
+    <h2 class="titulo">Agende Seu Horário</h2>
+    <div class="formulario">
+        <form onsubmit="enviarWhatsApp(event)">
+            <input type="text" id="nome" placeholder="Seu nome" required>
+            <input type="tel" id="telefone" placeholder="Seu telefone" required>
+            <select id="servico" required>
+                <option value="">Escolha um serviço</option>
+                <option value="Mão e Pé">Mão e pé, conjunto completo</option>
+                <option value="Mão">Mão</option>
+                <option value="Pedicure">Pedicure</option>
+            </select>
+            <input type="date" id="data" required>
+            <input type="text" id="horario" placeholder="Digite o horário desejado" required>
+            <button type="submit">Confirmar Agendamento no WhatsApp</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Studio Celsa Nails - Todos os direitos reservados</p>
+</footer>
+
+<script>
+function enviarWhatsApp(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById('nome').value;
+    const telefone = document.getElementById('telefone').value;
+    const servico = document.getElementById('servico').value;
+    const data = document.getElementById('data').value;
+    const horario = document.getElementById('horario').value;
+
+    // Formata a data para ficar mais bonita (DD/MM/AAAA)
+    const dataFormatada = data.split('-').reverse().join('/');
+
+    const mensagem = `Olá Celsa! Gostaria de agendar um horário:%0A%0A` +
+                     `*Nome:* ${nome}%0A` +
+                     `*Telefone:* ${telefone}%0A` +
+                     `*Serviço:* ${servico}%0A` +
+                     `*Data:* ${dataFormatada}%0A` +
+                     `*Horário:* ${horario}`;
+
+    const numeroZap = "5589981398029"; 
+
+    window.open(`https://wa.me/${numeroZap}?text=${mensagem}`, '_blank');
+}
+</script>
+
+</body>
+</html>
